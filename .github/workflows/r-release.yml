@@ -68,7 +68,7 @@ jobs:
           # bare-metal (macOS, Windows) entries omit it.
           MATRIX_JSON=$(cat <<'JSON'
           [
-            {"os":"macos-latest",   "os_name":"macos",      "arch":"arm64",  "r":"4.4"},
+            {"os":"macos-15",   "os_name":"macos",      "arch":"arm64",  "r":"4.4"},
             {"os":"macos-latest",   "os_name":"macos",      "arch":"arm64",  "r":"4.5"},
             {"os":"macos-latest",   "os_name":"macos",      "arch":"arm64",  "r":"4.6"},
             {"os":"windows-latest", "os_name":"windows",    "arch":"x64",    "r":"4.4"},
