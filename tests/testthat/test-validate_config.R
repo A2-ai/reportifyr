@@ -66,6 +66,15 @@ test_that("validate_config accepts and rejects abbreviation_separator", {
   ))))
 })
 
+test_that("validate_config accepts and rejects footnote prefixes", {
+  valid <- list(notes_prefix = "Note - ", abbreviations_prefix = "Abbrev. ")
+  expect_true(validate_config(make_config_file(valid)))
+  expect_false(validate_config(make_config_file(list(notes_prefix = 1L))))
+  expect_false(validate_config(make_config_file(list(
+    abbreviations_prefix = c("a", "b")
+  ))))
+})
+
 test_that("validate_config returns FALSE for invalid fig_alignment value", {
   config <- list(fig_alignment = c("diagonal"))
   config_path <- make_config_file(config)

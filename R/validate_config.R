@@ -128,6 +128,23 @@ validate_config <- function(path_to_config_yaml) {
     }
   }
 
+  for (prefix_name in c("notes_prefix", "abbreviations_prefix")) {
+    log4r::debug(.le$logger, paste0("Checking ", prefix_name, " now"))
+    prefix_value <- config[[prefix_name]]
+    if (
+      !is.null(prefix_value) &&
+        (typeof(prefix_value) != "character" ||
+          length(prefix_value) != 1L ||
+          is.na(prefix_value))
+    ) {
+      log4r::error(
+        .le$logger,
+        paste0(prefix_name, " should be a single character string")
+      )
+      valid <- FALSE
+    }
+  }
+
   log4r::debug(.le$logger, "Checking footnote_order now")
   if (!is.null(config$footnote_order)) {
     footnotes <- c("Object", "Source", "Notes", "Abbreviations", "Hash")

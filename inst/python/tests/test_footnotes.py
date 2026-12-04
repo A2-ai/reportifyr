@@ -395,6 +395,30 @@ def test_format_metadata_line_abbreviations():
     )
 
 
+def test_format_metadata_line_custom_prefixes():
+    config = {"notes_prefix": "Note - ", "abbreviations_prefix": "Abbrev. "}
+    assert format_metadata_line("Notes", "n", config) == "Note - n"
+    assert format_metadata_line("Abbreviations", "PK", config) == "Abbrev. PK"
+    # Other labels are unaffected by the prefix options
+    assert format_metadata_line("Hash", "abc", config) == "Hash: abc"
+
+
+def test_footnote_paragraph_uses_custom_prefixes():
+    config = {
+        **_default_config(),
+        "notes_prefix": "Note: ",
+        "abbreviations_prefix": "Abbrev: ",
+    }
+    p = create_footnote_paragraph(
+        {"Notes": ["n"], "Abbreviations": ["PK = x."]}, "fig", 1, config
+    )
+    text = "".join(t.text for t in p.findall(f".//{qn('w:t')}") if t.text)
+    assert "Note: n" in text
+    assert "Abbrev: PK = x." in text
+    assert "Notes:" not in text
+    assert "Abbreviations:" not in text
+
+
 def test_format_metadata_line_unknown_key():
     assert format_metadata_line("Custom", "value", {}) == "Custom: value"
 

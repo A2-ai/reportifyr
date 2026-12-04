@@ -211,9 +211,11 @@ def format_metadata_line(meta_key, meta_value, config):
             else:
                 return f"Object: {meta_value}"
         case "Notes":
-            return f"Notes: {meta_value}"
+            prefix = config.get("notes_prefix", "Notes: ")
+            return f"{prefix}{meta_value}"
         case "Abbreviations":
-            return f"Abbreviations: {meta_value}"
+            prefix = config.get("abbreviations_prefix", "Abbreviations: ")
+            return f"{prefix}{meta_value}"
         case "Hash":
             return f"Hash: {meta_value}"
         case _:
