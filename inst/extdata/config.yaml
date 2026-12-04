@@ -17,6 +17,9 @@ combine_duplicate_footnotes: TRUE
 abbreviation_delimiter: ","
 # Text between an abbreviation and its definition, e.g. ": " or " = " (keep the quotes)
 abbreviation_separator: ": "
+# Labels written before the Notes and Abbreviations text (keep the quotes)
+notes_prefix: "Notes: "
+abbreviations_prefix: "Abbreviations: "
 footnote_order:
   - Source
   - Object
